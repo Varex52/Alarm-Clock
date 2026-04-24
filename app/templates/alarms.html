@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{%block header%}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/alarms.css') }}">
+{%endblock%}
+
+{%block content %}
+<div class="content">
+    <h2 class="strike-text header-text">Alarms</h2>
+    <div class="alarm-wrap">
+      {% if alarms %}
+          {% for alarm in alarms %}
+              <div class="alarm {% if not alarm.active %}inactive-alarm{% endif %}">
+                  <div class="alarm-left">
+                      <label class="switch">
+                          <input type="checkbox" {% if alarm.active %}checked{% endif %}
+                                 onclick="window.location.href='{{ url_for('toggle_alarm', alarm_id=alarm.id) }}'">
+                          <span class="slider round"></span>
+                      </label>
+                      <div class="alarm-details">
+                          <p class="normal-text">{{ alarm.formatted_time }}</p>
+                          <ul class="alarm-days">
+                              {% set days_active = alarm.days if alarm.days else '' %}
+                              <li class="alarm-day normal-text {% if 'M' in days_active %}active{% endif %}">M</li>
+                              <li class="alarm-day normal-text {% if 'T' in days_active %}active{% endif %}">T</li>
+                              <li class="alarm-day normal-text {% if 'W' in days_active %}active{% endif %}">W</li>
+                              <li class="alarm-day normal-text {% if 'T' in days_active %}active{% endif %}">T</li>
+                              <li class="alarm-day normal-text {% if 'F' in days_active %}active{% endif %}">F</li>
+                              <li class="alarm-day normal-text {% if 'S' in days_active %}active{% endif %}">S</li>
+                              <li class="alarm-day normal-text {% if 'S' in days_active %}active{% endif %}">S</li>
+                          </ul>
+                          <p class="normal-text snooze-text">{% if alarm.snooze %}Snooze{% endif %}</p>
+                      </div>
+                  </div>
+                  <div class="alarm-buttons">
+                      <button class="alarm-btn" onclick="window.location.href='{{ url_for('edit_alarm', alarm_id=alarm.id)}}'">
+                          <img src="{{ url_for('static', filename='img/edit.png') }}" alt="Edit icon">
+                      </button>
+                      <button class="alarm-btn" onclick="window.location.href='{{ url_for('delete_alarm', alarm_id=alarm.id)}}'">
+                          <img src="{{ url_for('static', filename='img/delete.png') }}" alt="Delete icon">
+                      </button>
+                  </div>
+              </div>
+          {% endfor %}
+      {% else %}
+          <div class="no-alarms">
+              <p>You don't have any alarms yet. Click "Create new alarm" to add one.</p>
+          </div>
+      {% endif %}
+  </div>
+  
+  <button class="secondary-btn" onclick="window.location.href='{{ url_for('create_alarm') }}'">
+      <span><img class="add-icon" src="{{ url_for('static', filename='img/add.png') }}" alt="Add icon">Create New Alarm</span>
+  </button>
+</div>
+{%endblock%}
+

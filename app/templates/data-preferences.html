@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block header%}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/data-preferences.css') }}">
+    <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data-preferences.js') }}"></script>
+{% endblock %}
+
+{% block content%}
+    <div class="sidebar-account">
+        <ul class="account-nav-items">
+            <a class="setting-item account-text" href="{{ url_for('account')}}">Account</a>
+            <a class="setting-item account-text" href="{{ url_for('preferences')}}">Auto-Alarms</a>
+            <a class="setting-item account-text" href="{{ url_for('data_preferences')}}">Data</a>
+        </ul>
+        <a class="normal-text link" href="{{ url_for('logout') }}">Sign out</a>
+    </div>
+
+    <div class="settings-content">
+        <div class="section-header">
+            <h2 class="header-title">Data Settings</h2>
+        </div>
+        <div class="data-select">
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider round"></span>
+            </label>
+            <p class="data-status">Record Sleep Data</p>
+        </div>
+        <div class="data" style="opacity: 0">
+            <form method="POST" class="data-form">
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    {{ form.date.label(class="form-label") }}
+                    {{ form.date(class="form-control date-input") }}
+                    {{ form.submit(class="btn btn-primary form-submit", id="load-data-button") }}
+                </div>
+            </form>
+            {% if avg_values.temperature is not none %}
+            <div class="data-summary">
+                <div class="data-item">
+                    <span class="data-label">Temperature:</span>
+                    <span class="data-value">{{ avg_values.temperature }}°C</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Humidity:</span>
+                    <span class="data-value">{{ avg_values.humidity }}%</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Avg Event Duration:</span>
+                    <span class="data-value">{{ avg_values.event_length }}s</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Avg Event Maximum Sound Level:</span>
+                    <span class="data-value">{{ avg_values.max_event_level }}</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Total Events:</span>
+                    <span class="data-value">{{ avg_values.event_count }}</span>
+                </div>
+            </div>
+        {% else %}
+            <p class="no-data">No data available for this date</p>
+        {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,399 @@
+@font-face {
+    font-family: 'Raleway';
+    src: url('../fonts/Raleway/Raleway-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url('../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Bungee';
+    src: url('../fonts/Bungee/Bungee-Regular.ttf') format('truetype');
+}
+
+:root{
+    --primary-blue: #1B263B;
+    --contrast: #4D5C40;
+    --secondary-blue: #415A77;
+    --tertiary-blue: #A7B5C8;
+}
+
+/* General styling */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    overflow: hidden;
+}
+
+/* Font styling */
+
+.normal-text{
+    color: black;
+    text-decoration: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px;
+}
+
+.header-text{
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 2.2rem;
+}
+
+.contrast-text{
+    color: var(--contrast);
+}
+
+.strike-text {
+    position: relative;
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: black;
+    background-color: white;
+    letter-spacing: .3rem;
+}
+
+.strike-text::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 130%;
+    height: 0.3em;
+    background-color: var(--primary-blue);
+    z-index: -1;
+    transform: translate(-50%, -50%);
+}
+
+.logo{
+    font-size: 25px;
+    color: white;
+    letter-spacing: 3px;
+    font-family: 'Bungee', sans-serif;
+    text-decoration: none;
+}
+
+/* Buttons styling */
+
+.primary-btn{
+    width: 250px;
+    background-color: var(--primary-blue);
+    color: white;
+    font-size: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    border-radius: 15px;
+    box-shadow: 0 3px 5px #00000060;
+    border: 0;
+    padding: 15px 10px;
+}
+
+.contrast-btn {
+    position: relative;
+    width: 250px;
+    background-color: var(--contrast);
+    box-shadow: 0 3px 5px #00000040;
+    color: white;
+    font-size: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    border-radius: 15px;
+    border: 0;
+    padding: 15px 10px;
+    overflow: hidden;
+    transition: color 0.1s ease;
+}
+
+.authed-contrast-btn {
+    position: relative;
+    width: 250px;
+    background-color: var(--primary-blue);
+    box-shadow: 0 3px 5px #00000040;
+    color: white;
+    font-size: 20px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    border-radius: 15px;
+    border: 0;
+    padding: 15px 10px;
+    overflow: hidden;
+    transition: color 0.1s ease;
+}
+
+.primary-btn:hover{
+    cursor: pointer;
+}
+
+.contrast-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #2a3a1d;
+    transition: left 0.3s ease-in-out;
+    z-index: 0;
+}
+
+.contrast-btn:hover::after {
+    left: 0;
+}
+
+.contrast-btn:hover {
+    color: white; 
+    cursor: pointer;
+}
+
+.contrast-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.authed-contrast-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #1a2438;
+    transition: left 0.3s ease-in-out;
+    z-index: 0;
+}
+
+.authed-contrast-btn:hover::after {
+    left: 0;
+}
+
+.authed-contrast-btn:hover {
+    color: white; 
+    cursor: pointer;
+}
+
+.authed-contrast-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.secondary-btn{
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: var(--primary-blue);
+    color: white;
+    font-size: 1.2rem;
+    font-family: 'Raleway', sans-serif;
+    align-self: flex-start;
+    border: 0;
+}
+
+.secondary-btn:hover{
+    cursor: pointer;
+}
+
+.secondary-btn span{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.add-icon{
+    height: 20px;
+}
+
+/* Navbar styling */
+
+nav{
+    height: 10vh;
+    background-color: var(--primary-blue);
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hamburger{
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+}
+
+.hamburger:hover{
+    cursor: pointer;
+}
+
+.hamburger img{
+    height: 100%;
+    width: 70%;
+}
+
+.sidebar{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+    background-color: white;
+    margin-right: -20vw;
+    transition: 0.4s all ease;
+    box-shadow: -3px 0 5px #00000040;
+}
+
+.open-ctrl{
+    background-color: var(--secondary-blue);
+    display: flex;
+    align-items: center;
+    height: 11.1vh;
+}
+
+.nav-items{
+    list-style: none;
+}
+
+.nav-item{
+    height: 8vh;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover{
+    background-color: rgb(213, 213, 213);
+    cursor: pointer;
+}
+
+.sidebar .link{
+    position: relative;
+    bottom: 0;
+    font-size: 16px;
+    text-decoration: underline;
+    margin-bottom: 10px;
+    margin-left: 2vw;
+    text-align: left;
+    color: black;
+}
+
+.sidebar-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Content styling */
+
+.clock-icon{
+    position: absolute;
+    height: 70vh;
+    bottom: 0;
+    right: 5%;
+}
+
+.content{
+    margin-top: 90px;
+    padding-left: 60px;
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+.content .normal-text{
+    width: 75%;
+}
+
+.content .primary-btn{
+    margin-top: 40px;
+}
+
+/* Form styling */
+
+input {
+    font-family: 'Raleway', sans-serif;
+}
+
+input::placeholder {
+    font-size: .7rem;
+    letter-spacing: .05rem;
+    color: #aaa;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.input-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-input-field {
+    margin-bottom: 4vh;
+    width: 50%;
+}
+
+.form-input-field label {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: .9rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.form-input-field input {
+    width: 100%;
+    padding: 1.5vh .5vw 1.5vh .5vw;
+    font-size: .9rem;
+    background-color: #f5f5f5;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+}
+
+.form-input-field input:hover {
+    background-color: #e5e5e5;
+}
+
+.form-input-field input:focus {
+    background-color: #e5e5e5;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1.8vh 0 1.8vh 0;
+    border-radius: 15px;
+    border: 0;
+    background-color: #4D5C40;
+    color: white;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    letter-spacing: .1rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.submit-btn:hover {
+    opacity: 1;
+    transition: all 0.3s ease;
+}

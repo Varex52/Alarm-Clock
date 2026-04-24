@@ -1,0 +1,154 @@
+.content {
+    margin-top: 30px;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-text {
+    padding: 3rem .5rem 3rem .5rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.input-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-input-field {
+    width: 55%;
+    margin-bottom: 1rem;
+}
+
+.form-input-field input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.password-field {
+    width: 55%;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-input {
+    width: 100%;
+    padding: 0.8rem;
+    padding-right: 40px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1.2rem;
+}
+
+.toggle-password:focus {
+    outline: none;
+}
+
+.form-input-extras {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Raleway', sans-serif;
+    font-size: .9rem;
+}
+
+.remember-me-box {
+    display: flex;
+    align-items: center;
+    gap: .3vw;
+}
+
+.remember-me-box input[type="checkbox"]{
+    margin: 0;
+    width: .9rem;
+    height: .9rem;
+    accent-color: var(--contrast);
+    cursor: pointer;
+    border-color: black;
+}
+
+.forgot-password {
+    color: black;
+}
+
+.login-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: .8rem;
+    color: #444;
+    letter-spacing: .1rem;
+}
+
+.register {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3vh;
+    gap: 2vh;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 1.5vh 0;
+    border-radius: 10px;
+    border: 0;
+    background-color: var(--tertiary-blue);
+    color: black;
+    font-family: 'Comfortaa', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+    background-color: var(--secondary-blue);
+    color: white;
+}
+
+.login-strike-through {
+    margin-top: 8vh;
+    position: relative;
+    display: inline-block;
+    background-color: white;
+}
+
+.login-strike-through::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 270%;
+    height: 1px;
+    background-color: #aaa;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block header%}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/account.css') }}">
+    <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
+
+{% block content%}
+    <div class="sidebar-account">
+        <ul class="account-nav-items">
+            <a class="setting-item account-text" href="{{ url_for('account')}}">Account</a>
+            <a class="setting-item account-text" href="{{ url_for('preferences')}}">Auto-Alarms</a>
+            <a class="setting-item account-text" href="{{ url_for('data_preferences')}}">Data</a>
+        </ul>
+        <a class="normal-text link" href="{{ url_for('logout') }}">Sign out</a>
+    </div>
+
+    <div class="settings-content">
+        <div class="section-header">
+            <h2 class="header-title">Account Settings</h2>
+          </div>
+        <div class="profile">
+            <h2 class="account-header">Profile details</h2>
+            <ul class="profile-items">
+                <p class="profile-item">Email: {{email}}</p>
+                <p class="profile-item">Username: {{ username }}</p>
+                <p class="profile-item">Password: ***********</p>
+            </ul>
+        </div>
+    </div>
+{%endblock%}

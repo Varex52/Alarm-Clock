@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Alarm Clock - Sign Up{% endblock %}
+
+{%block header %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+{%endblock%}
+
+{% block content %}
+
+<div class="content">
+    <h1 class="strike-text header-text">Create an Account</h1>
+    <div class="auth-form">
+        
+        <form class="input-form" method="POST" action="{{ url_for('signup') }}">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-input-field">
+                {{ form.username.label }}
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="errors">
+                        {% for error in form.username.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-input-field">
+                {{ form.email.label }}
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="errors">
+                        {% for error in form.email.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-input-field">
+                {{ form.password.label }}
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="errors">
+                        {% for error in form.password.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-input-field">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password }}
+                {% if form.confirm_password.errors %}
+                    <div class="errors">
+                        {% for error in form.confirm_password.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-input-field button">
+                <button type="submit" class="submit-btn">Register</button>
+            </div>
+        </form>
+        
+        <div class="login">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

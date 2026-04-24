@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block header%}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/preferences.css') }}">
+    <script src="{{ url_for('static', filename='js/settings.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/preferences.js') }}" defer></script>
+{% endblock %}
+
+{% block content%}
+    <!-- Sidebar navigation -->
+    <div class="sidebar-account">
+        <ul class="account-nav-items">
+            <a class="setting-item account-text" href="{{ url_for('account') }}">Account</a>
+            <a class="setting-item account-text" href="{{ url_for('preferences') }}">Auto‑Alarms</a>
+            <a class="setting-item account-text" href="{{ url_for('data_preferences') }}">Data</a>
+        </ul>
+        <a class="normal-text link" href="#">Sign out</a>
+    </div>
+
+    <!-- Main settings pane -->
+    <div class="settings-content">
+        <div class="section-header"><h2 class="header-title">Auto‑Alarm Settings</h2></div>
+
+        <div class="auto-alarms-details">
+            <!-- ON / OFF toggle -->
+            <div class="auto-status-select">
+                <label class="switch">
+                    <input type="checkbox" id="auto-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <p class="auto-status">Automatic alarms on</p>
+            </div>
+
+            <!-- Preferences form -->
+            <div class="setup" id="auto-setup" style="opacity: 0.5;">
+                <!-- Time / number inputs -->
+                <div class="input-details">
+                    <p class="preferences-text list-item">Alert before event:
+                        <input type="time" id="alert-before" class="user-input" value="01:00">
+                    </p>
+                    <p class="preferences-text list-item">Snooze Length:
+                        <input type="time" id="snooze-length" class="user-input" value="00:10">
+                    </p>
+                    <p class="preferences-text list-item">Buzzer Frequency:
+                        <input type="number" id="buzzer-frequency" class="user-input" value="60" min="1">
+                    </p>
+                </div>
+
+                <!-- Day picker -->
+                <div class="days">
+                    {% set weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
+                    {% for d in weekdays %}
+                        <div class="day selected" data-day="{{ d }}">{{ d }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <p class="preferences-text range-label">Disable during the following date‑range(s):</p>
+                <div class="date-ranges" id="date-ranges-container">
+                    <h3 class="table-label">Date Range</h3>
+                    {% if excluded_ranges %}
+                        {% for r in excluded_ranges %}
+                            <div class="date-range-item">
+                                <p class="preferences-text">{{ r.start }} - {{ r.end }}</p>
+                                <div class="range-buttons">
+                                    <button class="range-btn" type="button" onclick="editDateRange(this)">
+                                        <img src="{{ url_for('static', filename='img/edit.png') }}" alt="Edit icon">
+                                    </button>
+                                    <button class="range-btn" type="button" onclick="deleteDateRange(this)">
+                                        <img src="{{ url_for('static', filename='img/delete.png') }}" alt="Delete icon">
+                                    </button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+
+                <button id="add-date-range" type="button" class="secondary-btn" onclick="addDateRange()">
+                    <span><img class="add-icon" src="{{ url_for('static', filename='img/add.png') }}" alt="Add icon">Add Date Range</span>
+                </button>
+
+                <!-- Save settings button -->
+                <button id="save-auto-settings" type="button" class="secondary-btn" onclick="saveAutoAlarmSettings()">
+                    <span><img class="add-icon" src="{{ url_for('static', filename='img/save.png') }}" alt="Save icon">Save Auto‑Alarm Settings</span>
+                </button>
+            </div> <!-- /setup -->
+        </div> <!-- /auto‑alarms‑details -->
+    </div> <!-- /settings‑content -->
+{% endblock %}

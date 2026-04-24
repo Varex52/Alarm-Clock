@@ -1,0 +1,15 @@
+  .account-header {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 1.3rem;
+    padding: 7vh 0 2vh 0;
+}
+
+.profile-items {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+    letter-spacing: .05rem;
+}
+
+.profile-item {
+    padding: 1vh 0 1vh 0;
+}

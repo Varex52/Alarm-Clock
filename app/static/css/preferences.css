@@ -1,0 +1,107 @@
+
+.section-header {
+    padding-bottom: 4vh;
+}
+
+.auto-status-select {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+  .auto-status {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 1.5rem;
+    margin-left: 1vw;
+  }
+
+  .setup {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.2rem;
+    margin-left: calc(60px + 1vw);
+  }
+
+  .preferences-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.2rem;
+  }
+
+  .list-item {
+    margin-top: 4vh;
+    font-weight: 450;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .list-item input {
+    border: #000 solid 1px;
+    width: 4vw;
+  }
+
+  .input-details {
+    width: 25vw;
+  }
+
+
+  .days {
+    display: flex;
+    flex-direction: row;
+    margin-top: 4vh;
+    margin-left: -1vw;
+  }
+
+  .day {
+    padding: 1vh 1vw;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+
+  .day:has(input[type="checkbox"]:checked) {
+    background-color: #f0f0f0;
+    accent-color: #4d5c40;
+  }
+
+  .selected {
+    background-color: #ccc;
+  }
+  
+  .range-label {
+    margin-top: 4vh;
+    font-weight: 475;
+  }
+
+  .table-label {
+    font-size: 1.2rem;
+    padding: .2vh .1vw .2vh .1vw;
+    margin-top: 4vh;
+    font-weight: 350;
+    width: 25vw;
+    border: #000 solid 1px;
+  }
+
+  .date-range-item {
+    font-size: 1.2rem;
+    padding: .2vh .1vw .2vh .1vw;
+    font-weight: 350;
+    width: 25vw;
+    border: #000 solid 1px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .range-btn{
+    height: 20px;
+    width: 20px;
+    border: 0;
+    background-color: transparent;
+  }
+  
+  .range-btn img{
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+  }
+  

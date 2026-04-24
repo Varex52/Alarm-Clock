@@ -1,0 +1,88 @@
+.content{
+    margin-top: 2%;
+    width: 100%;
+    height: 85vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.content img{
+    height: 40vh;
+    width: 16vw;
+}
+
+.normal-text{
+    text-align: center;
+}
+
+.connect {
+    width: 100%;
+}
+
+.connection-status {
+    padding: 1vh 1vw;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.connection-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+}
+
+.scanning-btn {
+    padding: 10px 30px;
+    font-size: 1.2rem;
+}
+
+.disconnect-btn:hover {
+    background-color: #1a2438
+}
+
+.device-list {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2vh;
+}
+
+.device-list-items {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.device-list-items li {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.device-list-items li:hover {
+    background-color: #f5f5f5;
+}
+
+.no-devices {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}
+
+.connected-device {
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}

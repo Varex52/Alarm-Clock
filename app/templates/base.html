@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block header %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ClockWise{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/clock.png') }}" type="image/x-icon">
+    <title>ClockWise landing page</title>
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    {%endblock%}
+</head>
+<body>
+    <nav>
+        <a class="logo" href="{{ url_for('index') }}">CLOCKWISE</a>
+        <button class="hamburger" onclick="openNav()"><img src="{{ url_for('static', filename='img/hamburger.png') }}" alt="Hamburger menu icon"></button>
+    </nav>
+    
+    <div class="sidebar" id="navbar">
+        <div class="open-ctrl">
+            <button class="hamburger" onclick="closeNav()"><img src="{{ url_for('static', filename='img/hamburger.png') }}" alt="Menu"></button>
+        </div>
+        <div class="sidebar-content">
+            <ul class="nav-items">
+                {% if current_user.is_authenticated %}
+                    <a class="nav-item normal-text" href="{{ url_for('view_alarms') }}">Alarms</a>
+                    <a class="nav-item normal-text" href="{{ url_for('connect') }}">Connect</a>
+                    <a class="nav-item normal-text" href="{{ url_for('calendar')}}">Calendar</a>
+                    <a class="nav-item normal-text" href="{{ url_for('account')}}">Settings</a>
+                {% else %}
+                    <a class="nav-item normal-text" href="{{ url_for('index') }}">Home</a>
+                    <a class="nav-item normal-text" href="{{ url_for('login') }}">Login</a>
+                    <a class="nav-item normal-text" href="{{ url_for('signup') }}">Sign Up</a>
+                {% endif %}
+            </ul>
+            <a class="normal-text link" href="mailto:contact@clockwise.com">contact@clockwise.com</a>
+        </div>
+    </div>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

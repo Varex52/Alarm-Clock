@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{%block header%}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/edit-alarm.css') }}">
+  <script src="{{ url_for('static', filename='js/edit-alarm.js') }}"></script>
+{%endblock%}
+
+{% block title %}
+    {% if alarm %}
+        Smart Alarm Clock - Edit Alarm
+    {% else %}
+        Smart Alarm Clock - Create Alarm
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1 class="strike-text header-text">
+        {% if alarm %}
+            Edit Alarm
+        {% else %}
+            Create New Alarm
+        {% endif %}
+    </h1>
+    
+    <form method="POST" action="{{ url_for('edit_alarm', alarm_id=alarm.id) if alarm else url_for('create_alarm') }}">
+        {{ form.hidden_tag() }}
+    
+        <!-- Time Picker Section -->
+        <div class="time-picker">
+            <div class="arrow-container">
+                <div class="hour-arrows">
+                    <button type="button" class="arrow hour-prev"><img class="arrow-icon" src="{{ url_for('static', filename='img/up.png') }}" alt="Up icon"></button>
+                    <button type="button" class="arrow hour-next"><img class="arrow-icon" src="{{ url_for('static', filename='img/down.png') }}" alt="Down icon"></button>
+                </div>
+            </div>
+            <div class="time-list">
+                <div class="time-item inactive">{{prev_time}}</div>
+                <input type="time" class="time-item active" name="time" id="time" value="{{ current_time }}"></input>
+                <div class="time-item inactive">{{next_time}}</div>
+            </div>
+            <div class="arrow-container">
+                <div class="minute-arrows">
+                    <button type="button" class="arrow minute-prev"><img class="arrow-icon" src="{{ url_for('static', filename='img/up.png') }}" alt="Up icon"></button>
+                    <button type="button" class="arrow minute-next"><img class="arrow-icon" src="{{ url_for('static', filename='img/down.png') }}" alt="Down icon"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekday Picker -->
+        <div class="days">
+            {% for value, label in form.days.choices %}
+                <div class="day {% if alarm and value in alarm.days_list %} selected {% endif %}" data-day="{{ value }}">
+                    <input type="checkbox" id="day-{{ value }}" name="days" value="{{ value }}" class="hidden-day-input"
+                    {% if not alarm or (alarm and value in alarm.days_list) %}checked{% endif %}>
+                    <label for="day-{{ value }}" class="day-label">{{ label[0] }}</label>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% for field, errors in form.errors.items() %}
+            <div class="error">{{ field }}: {{ ', '.join(errors) }}</div>
+        {% endfor %}
+        
+        <!-- Snooze Switch and Confirm Button -->
+      <div class="controls">
+        <div class="snooze-switch">
+            {{ form.snooze(class="hidden-snooze-input") }}
+            <div class="switch {% if not alarm or (alarm and alarm.snooze) %}active{% endif %}">
+                <div class="slider"></div>
+            </div>
+            <span>Snooze</span>
+        </div>
+
+        <button type="submit" class="secondary-btn">
+          {% if alarm %}
+            <span><img class="add-icon" src="{{url_for('static', filename='img/add.png')}}" alt="Add icon">Update Alarm</span>
+            {% else %}
+            <span><img class="add-icon" src="{{url_for('static', filename='img/add.png')}}" alt="Add icon">Add Alarm</span>
+            {% endif %}
+        </button>
+      </div>
+    </form>
+</div>
+{% endblock %}

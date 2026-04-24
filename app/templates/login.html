@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{%block header %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{%endblock%}
+
+{% block content %}
+
+<div class="content">
+    <h1 class="strike-text header-text">Sign in</h1>
+
+    <div class="auth-form">
+        
+        <form class="input-form" method="POST" action="{{ url_for('login') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-input-field">
+                {{ form.email.label }}
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="errors">
+                        {% for error in form.email.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-input-field password-field">
+                {{ form.password.label }}
+                <div class="password-container">
+                    {{ form.password(class="password-input") }}
+                    <button type="button" class="toggle-password" onclick="togglePassword()">
+                        <span class="eye-icon">👁️</span>
+                    </button>
+                </div>
+                {% if form.password.errors %}
+                    <div class="errors">
+                        {% for error in form.password.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-input-field button">
+                <button type="submit" class="submit-btn">Log In</button>
+            </div>
+
+            <div class="form-input-extras">
+                <div class="remember-me-box">
+                    {{ form.remember }}
+                    {{ form.remember.label }}
+                </div>
+
+                <label class="forgot-password" ><a href=onclick"reset-password.html">Forgot your password</a></label>
+            </div>
+        </form>
+
+        <div class="register">
+            <p class="login-text login-strike-through">New to our community?</p>
+            <button class="register-btn" onclick=window.location.href="{{url_for('signup')}}">Create an account</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const passwordInput = document.querySelector('.password-input');
+    const eyeIcon = document.querySelector('.eye-icon');
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.textContent = "👁️‍🗨️";
+    } else {
+        passwordInput.type = "password";
+        eyeIcon.textContent = "👁️";
+    }
+}
+</script>
+{% endblock %}
